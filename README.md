@@ -2,13 +2,7 @@
 
 A small operations dashboard for the 30 daily usage records across eight services.
 
-## Deploy on Render
-
-Create a Render web service from this repository using the included `render.yaml` blueprint. After deployment, replace this placeholder with the service URL:
-
-**Live app:** `https://<your-render-service>.onrender.com`
-
-On the free plan, the first load after the service has been idle can take about a minute while it wakes up.
+**Live app:** https://service-usage-dashboard-khaki.vercel.app
 
 ## Run
 
