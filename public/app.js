@@ -91,8 +91,9 @@ function render() {
   for (const group of table) {
     const tr = document.createElement('tr');
     const cells = [group.service, group.region, fmtInt.format(group.stats.requests), group.stats.errorRate === null ? '—' : `${(group.stats.errorRate * 100).toFixed(2)}%`, group.stats.slowest ? `${fmtInt.format(group.stats.slowest.p95_ms)} ms` : '—', fmtMoney.format(group.stats.cost)];
-    for (let i = 0; i < cells.length; i++) { const td = document.createElement('td'); td.textContent = cells[i]; if (i === 0) td.className = 'service-name'; if (i === 1) td.className = 'region'; tr.append(td); }
-    const td = document.createElement('td'); const badge = document.createElement('span'); badge.className = `trend-badge${group.trend?.worse ? ' worse' : ''}`; badge.textContent = group.trend?.worse ? 'Getting worse' : 'Stable'; td.append(badge); tr.append(td); els.serviceRows.append(tr);
+    const labels = ['Service', 'Region', 'Requests', 'Error rate', 'P95 latency', 'Spend'];
+    for (let i = 0; i < cells.length; i++) { const td = document.createElement('td'); td.dataset.label = labels[i]; td.textContent = cells[i]; if (i === 0) td.className = 'service-name'; if (i === 1) td.className = 'region'; tr.append(td); }
+    const td = document.createElement('td'); td.dataset.label = 'Trend'; const badge = document.createElement('span'); badge.className = `trend-badge${group.trend?.worse ? ' worse' : ''}`; badge.textContent = group.trend?.worse ? 'Getting worse' : 'Stable'; td.append(badge); tr.append(td); els.serviceRows.append(tr);
   }
   els.recordCount.textContent = `${selected.length} service-days`;
 }
