@@ -42,8 +42,8 @@ The trend comparison is independent of the current filters: it compares per-serv
 
 ## Data problems and handling
 
-- `payments-api` on October 12 is duplicated exactly; the duplicate is dropped.
-- The October 19 row labeled `Payments-API` has 588,035 requests and 46 ms p95. Those values closely match the missing `web-gateway` daily record (October 18 and 20 are 346,739/43 ms and 583,390/45 ms), while the valid October 19 `payments-api` row is 95,398/183 ms. The row is relabeled `web-gateway` to restore that missing day; service names are lowercased.
+- `payments-api` on October 12 is duplicated exactly; the duplicate is dropped. Cleanup removes exact duplicate records only, so distinct values for the same service-day are retained.
+- The October 19 row labeled `Payments-API` has 588,035 requests and 46 ms p95. Those values closely match the missing `web-gateway` daily record (October 18 and 20 are 346,739/43 ms and 583,390/45 ms), while the valid October 19 `payments-api` row is 95,398/183 ms. The anomalous row is relabeled `web-gateway` and the valid payments-api row is kept. This yields 240 records, 30 per service.
 - Two rows have null p95 latency. They remain in the dataset and are excluded from latency calculations.
 - `search` has a negative cost (−$130.28) on October 9. The record remains, but its cost is set to null and excluded from spend totals.
 

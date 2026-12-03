@@ -7,8 +7,16 @@ function cleanUsage(source) {
     // The anomalous title-cased record matches the missing web-gateway day.
     if (row.date === '2026-10-19' && row.service === 'Payments-API') record.service = 'web-gateway';
 
-    // Identical daily service records are duplicate ingestion, not extra usage.
-    const key = `${record.date}|${record.service}`;
+    // Drop exact duplicate rows only; distinct records on the same service-day must survive.
+    const key = JSON.stringify([
+      record.date,
+      record.service,
+      record.region,
+      record.requests,
+      record.errors,
+      record.p95_ms,
+      record.cost_usd,
+    ]);
     if (seen.has(key)) continue;
     seen.add(key);
 
