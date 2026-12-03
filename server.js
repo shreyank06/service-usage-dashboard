@@ -34,6 +34,10 @@ function serveFile(res, filename) {
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  if (req.method === 'GET' && url.pathname === '/health') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('ok');
+  }
   if (url.pathname === '/api/usage') {
     const service = url.searchParams.get('service');
     const from = url.searchParams.get('from');
