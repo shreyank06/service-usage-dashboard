@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>Service health · Ops overview</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Ops overview home"><span class="brand-mark">O</span> ops<span class="brand-muted">/overview</span></a>
+      <div class="top-meta"><span class="live-dot"></span> Daily service report <span class="meta-divider">·</span> 30 day window</div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">OPERATIONS · SERVICE HEALTH</p>
+        <h1>Good morning.</h1>
+        <p class="subhead">Your daily read on reliability, speed, and spend.</p>
+      </div>
+      <div class="updated"><span class="calendar-icon">▦</span><span>DATA WINDOW<strong id="window-label">Loading…</strong></span></div>
+    </section>
+
+    <section class="toolbar" aria-label="Usage filters">
+      <label class="select-wrap"><span class="control-label">SERVICE</span><select id="service-filter"><option value="">All services</option></select><span class="chevron">⌄</span></label>
+      <div class="date-controls">
+        <label class="date-field"><span class="control-label">FROM</span><input id="from-date" type="date"></label>
+        <span class="date-arrow">→</span>
+        <label class="date-field"><span class="control-label">TO</span><input id="to-date" type="date"></label>
+      </div>
+      <button class="reset" id="reset-filter" type="button">Reset</button>
+    </section>
+
+    <section class="section-heading"><div><h2>The signals</h2><p id="selection-label">All services · 30 days</p></div><span class="section-note">A short list of what may need attention</span></section>
+    <section class="cards" aria-label="Key decisions">
+      <article class="metric-card error-card">
+        <div class="card-top"><span class="card-label">ERROR RATE</span><span class="metric-icon red">↗</span></div>
+        <div class="metric-value" id="error-rate">—</div>
+        <div class="metric-foot"><span class="decision-tag red-tag">RELIABILITY</span><span>Should we investigate failed requests?</span></div>
+      </article>
+      <article class="metric-card cost-card">
+        <div class="card-top"><span class="card-label">RECORDED SPEND</span><span class="metric-icon green">$</span></div>
+        <div class="metric-value" id="total-cost">—</div>
+        <div class="metric-foot"><span class="decision-tag green-tag">COST</span><span>Where should we focus cost review?</span></div>
+      </article>
+      <article class="metric-card latency-card">
+        <div class="card-top"><span class="card-label">SLOWEST P95</span><span class="metric-icon blue">◷</span></div>
+        <div class="metric-value" id="slowest-p95">—</div>
+        <div class="metric-foot"><span class="decision-tag blue-tag">LATENCY</span><span id="slowest-detail">Which service needs a speed check?</span></div>
+      </article>
+    </section>
+
+    <section class="trend-panel">
+      <div class="trend-head"><div><p class="eyebrow">WEEK OVER WEEK</p><h2>What’s getting worse</h2></div><div class="comparison"><span id="comparison-text">—</span><span class="comparison-dot"></span></div></div>
+      <p class="trend-explainer">Compares each service’s daily average in the last 7 days with the first 7 days. A service is flagged when its error rate or average daily p95 latency rises by more than 20%.</p>
+      <div id="trend-list" class="trend-list"><p class="loading">Loading service trends…</p></div>
+    </section>
+
+    <section class="table-panel">
+      <div class="table-head"><div><h2>Service breakdown</h2><p>Sorted by recent reliability signal</p></div><span class="record-count" id="record-count">—</span></div>
+      <div class="table-scroll"><table><thead><tr><th>SERVICE</th><th>REGION</th><th>REQUESTS</th><th>ERROR RATE</th><th>P95 LATENCY</th><th>SPEND</th><th>TREND</th></tr></thead><tbody id="service-rows"></tbody></table></div>
+      <p class="table-note">Daily p95 values are measurements for each service-day. Null latency values are left out of latency calculations; missing service-days remain gaps.</p>
+    </section>
+    <footer><span>OPS / SERVICE USAGE</span><span>Source: service-usage.json</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
